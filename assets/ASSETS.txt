@@ -1,0 +1,39 @@
+Prime Wave Engine - catalogue of assets
+=======================================
+This file describes every asset the engine uses (written by hand, it does not change).
+The list of the files that REALLY exist in your assets folder is written at every build to  ASSETS_BUILD_LIST.txt
+(it also names the expected files that are missing: the engine then uses a built-in picture, nothing breaks).
+
+The assets folder is found next to the exe, or - when the editor is started from Visual Studio (bin\Debug\...) - above it.
+
+Files directly in assets/
+-------------------------
+icon.ico            icon of the exe and of every window (also of built games). Missing: the built-in PWE icon is used.
+Start_Splash.png    picture shown while the editor starts and while a project opens.
+logo.png            logo in the launcher window.
+SplashScreen.png    start picture of built games (the option "Show SplashScreen on start").
+ASSETS.txt          this catalogue.
+ASSETS_BUILD_LIST.txt   generated at build: files present / expected but missing.
+
+assets/icons/   (any name.png, .ico, .bmp or .jpg; see icons/_ICON_NAMES.txt for the details)
+------------------------------------------------------------------------------------------
+Pictures of the blocks in the module editor (Fragments):
+  camera.png  cover.png  del.png  if.png  light.png  loop.png  move.png  next.png  print.png  prop.png  send.png  spawn.png  stop.png  wait.png
+Buttons and toolbar:
+  play  stop  expand  add  collapse  settings  undo  redo  save  layout  back
+Objects (list, scene, menus):
+  circle  square  light  particles  sound  camera  player  ground  hitbox  image
+Project tree:
+  world  module  folder  file  console
+Module card:
+  delete
+Block categories (used when a block has no own picture):
+  cat_events  cat_movement  cat_physics  cat_camera  cat_properties  cat_messages  cat_objects  cat_modules  cat_systems  cat_effects  cat_appearance  cat_variables
+assets/icons/fluentui-system-icons-main/   the Fluent icon library: only a source of pictures, never compiled or copied.
+
+Built into the program (no file needed)
+---------------------------------------
+- the default PWE icon (window / exe) and the PWE logo wave;
+- the files that every NEW PROJECT gets in its own Assets folder:  PWE.ICO, PWE.PNG (icon / picture for tests), Achievement.mp3 (sound of the achievement notification).
+
+Assets of a game project (not of the engine) live in the project's folders:  Assets/ (icons, images, sounds for window_icon, achievements, hud_image),  Textures/,  Sounds/.

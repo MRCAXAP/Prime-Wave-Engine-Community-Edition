@@ -1,0 +1,95 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>PrimeWave</RootNamespace>
+    <AssemblyName>PrimeWaveEngine</AssemblyName>
+    <Product>Prime Wave Engine Community Edition</Product>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1 beta 1 (Community Edition, based on 0.9)</InformationalVersion>
+
+    <!-- faster builds / cleaner output -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS0108;CS0168;CS0219;CS0414;CS0649;CS8981</NoWarn>
+    <!-- the Fluent icon library (thousands of svg files) is only a source of pictures: keep it out of every build step -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);assets\icons\fluentui-system-icons-main\**;assets\**\*.svg;Tests\**;Core\**</DefaultItemExcludes>
+
+    <!-- faster start and smoother game loop -->
+    <TieredPGO>true</TieredPGO>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <!-- Icon of the exe (Explorer, taskbar): assets\icon.ico, or the built-in Resources\default.ico when that file is missing -
+       the project always builds, and the exe never shows the generic "three grey squares" icon.
+       The same icon is embedded as a resource: the window icon no longer depends on loose files next to the exe. -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\assets\icon.ico')">
+    <ApplicationIcon>assets\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(MSBuildProjectDirectory)\assets\icon.ico')">
+    <ApplicationIcon>Resources\default.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets\icon.ico" LogicalName="PrimeWave.icon.ico" Condition="Exists('$(MSBuildProjectDirectory)\assets\icon.ico')" />
+  </ItemGroup>
+
+  <!-- assets\ASSETS_BUILD_LIST.txt: the files that really are in the assets folder + the ones the engine expects but did not find. Rewritten at every build.
+       assets\ASSETS.txt is the hand-written catalogue (what every asset is for). -->
+  <Target Name="WriteAssetList" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <_AssetFile Include="assets/**/*" Exclude="assets/ASSETS.txt;assets/ASSETS_BUILD_LIST.txt;assets/icons/fluentui-system-icons-main/**" />
+      <_AssetRel Include="@(_AssetFile->'%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_Expected Include="icon.ico;Start_Splash.png;logo.png;SplashScreen.png;icons/camera.png;icons/cover.png;icons/del.png;icons/if.png;icons/light.png;icons/loop.png;icons/move.png;icons/next.png;icons/print.png;icons/prop.png;icons/send.png;icons/spawn.png;icons/stop.png;icons/wait.png;icons/play.png;icons/expand.png;icons/add.png;icons/collapse.png;icons/settings.png;icons/undo.png;icons/redo.png;icons/save.png;icons/layout.png;icons/back.png;icons/circle.png;icons/square.png;icons/particles.png;icons/sound.png;icons/player.png;icons/ground.png;icons/hitbox.png;icons/image.png;icons/world.png;icons/module.png;icons/folder.png;icons/file.png;icons/console.png;icons/delete.png;icons/cat_events.png;icons/cat_movement.png;icons/cat_physics.png;icons/cat_camera.png;icons/cat_properties.png;icons/cat_messages.png;icons/cat_objects.png;icons/cat_modules.png;icons/cat_systems.png;icons/cat_effects.png;icons/cat_appearance.png;icons/cat_variables.png" />
+      <_Missing Include="@(_Expected)" Condition="!Exists('assets/%(Identity)')" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_AssetCount>@(_AssetRel->Count())</_AssetCount>
+      <_MissingCount>@(_Missing->Count())</_MissingCount>
+    </PropertyGroup>
+    <ItemGroup>
+      <_AssetLine Include="Prime Wave Engine - assets that exist in this folder (rewritten at every build, what each file is for: ASSETS.txt)" />
+      <_AssetLine Include="Folder assets/   files present: $(_AssetCount)   expected but missing: $(_MissingCount)" />
+      <_AssetLine Include="=== FILES PRESENT ===" />
+      <_AssetLine Include="@(_AssetRel->'%(Identity)')" />
+      <_AssetLine Include="=== EXPECTED BY THE ENGINE BUT MISSING (the engine falls back to a built-in picture) ===" />
+      <_AssetLine Include="@(_Missing->'%(Identity)')" />
+      <_AssetLine Include="=== END ===" />
+    </ItemGroup>
+    <WriteLinesToFile File="assets/ASSETS_BUILD_LIST.txt" Lines="@(_AssetLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Core\PrimeWave.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <!-- DirectX 2D (Direct2D + Direct3D 11 + DirectWrite): all of it is used only in Gfx.cs -->
+    <PackageReference Include="Vortice.Direct2D1" Version="3.6.2" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
+    <PackageReference Include="Vortice.DirectWrite" Version="3.6.2" />
+    <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
+  </ItemGroup>
+
+  <!-- only what the app really uses is copied next to the exe: assets\icon.ico, Start_Splash.png, logo.png, SplashScreen.png, assets\icons\*.png -->
+  <ItemGroup>
+    <None Update="assets\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="assets\icons\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- PrimeWave.Core: everything that is not tied to Windows - the Prime Wave Script interpreter, the project model, the game runtime
+       (objects, modules, messages, physics, touch, achievements), the render API contract.
+       No WinForms, no DirectX, no NAudio: the Windows editor references this project, and the Android game player will too. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>PrimeWave.Core</AssemblyName>
+    <RootNamespace>PrimeWave</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);CS0108;CS0168;CS0219;CS0414;CS0649;CS8981;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PrimeWaveEngine" />
+    <InternalsVisibleTo Include="PrimeWave.Tests" />
+  </ItemGroup>
+
+</Project>

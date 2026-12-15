@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- tests of the platform-independent Core: run with  dotnet run in this folder -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><UseAppHost>false</UseAppHost><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <AssemblyName>PrimeWave.Tests</AssemblyName><NoWarn>$(NoWarn);CS0168;CS0219;CS8981</NoWarn>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\Core\PrimeWave.Core.csproj" /></ItemGroup>
+</Project>

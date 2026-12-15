@@ -1,0 +1,19 @@
+Prime Wave Engine — icon file names
+====================================
+Put PNG files (32x32 or bigger, transparent background) into this folder: assets/icons/<name>.png
+.ico / .bmp / .jpg also work. Black one-colour icons (like Fluent) are recoloured to the theme text colour automatically.
+Missing file = the old emoji is shown instead, so you can add icons one by one.
+
+Buttons / toolbar:   play  stop  expand  add  collapse  settings  undo  redo  save  layout  back
+Objects (list, scene, menus):  circle  square  light  particles  sound  camera  player  ground  hitbox  image
+Tree:                world  module  folder  file  console
+Module card:         delete
+Block categories (optional, used when a block has no own icon):
+   cat_events  cat_movement  cat_physics  cat_camera  cat_properties  cat_messages  cat_objects  cat_modules  cat_systems  cat_effects  cat_appearance  cat_variables
+
+Also: assets/icon.ico  = window icon and exe icon (built games too).
+Blocks in the module editor keep using their own files from this folder (print.png etc.).
+
+Files directly in assets/ (not in icons/):
+   icon.ico            window + exe icon
+   Start_Splash.png    startup picture
